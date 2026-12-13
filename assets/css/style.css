@@ -1097,6 +1097,15 @@ a.dl--soft:hover { color: #fff; }
 }
 a.dl--gift:hover { background: linear-gradient(135deg, #ff8a6b, #f46067); color: #fff; transform: translateY(-1px); }
 
+/* OpenList 在线下载（仅 IPv6）入口，青绿色区别于网盘按钮 */
+.dl--v6 {
+  color: #0f8b8d;
+  background: rgba(15, 139, 141, 0.1);
+  border-color: rgba(15, 139, 141, 0.28);
+}
+a.dl--v6:hover { background: #0f8b8d; border-color: #0f8b8d; color: #fff; }
+[data-theme="dark"] .dl--v6 { color: #4fd1c5; }
+
 .boot-build { font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
 .prose .boot-tbl tr:target td { background: color-mix(in srgb, var(--blue) 12%, transparent); }
 .prose .boot-tbl td { vertical-align: middle; }
