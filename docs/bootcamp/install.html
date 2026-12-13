@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 下安装 Boot Camp 驱动 · BootCamp 驱动下载 · 果盘</title>
+<meta name="description" content="一键安装、单项补装与设备管理器排错。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html" class="is-active">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🪟</span>
+    <div>
+      <div class="sidebar__title">BootCamp 驱动下载</div>
+      <div class="sidebar__sub">4 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html">驱动版本表</a></li><li><a href="drivers.html">驱动下载总表</a></li><li><a href="install.html" class="is-active">Windows 下装驱动</a></li><li><a href="notes.html">参考资料与说明</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html" class="is-current"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><a href="index.html">BootCamp 驱动下载</a><span class="sep">/</span><span>Windows 下装驱动</span></nav>
+    <article class="prose">
+      <h1>Windows 下安装 Boot Camp 驱动</h1>
+
+<p class="lead">Windows 装好后，屏幕分辨率不对、没有 Wi-Fi、触控板不能点按——这些都是驱动没装。按下面的顺序处理。</p>
+
+<h2>一、一键安装</h2>
+<ol>
+  <li>插入含 <code>BootCamp</code> 文件夹的 U 盘。</li>
+  <li>进入 <code>BootCamp\Drivers\Apple</code>，右键 <code>setup.exe</code> →「以管理员身份运行」。</li>
+  <li>同意许可，等待安装，中途会要求重启，重启后继续。</li>
+  <li>全部完成后再次重启，检查：Wi-Fi、声音、亮度调节（Fn 键）、触控板手势、摄像头、蓝牙。</li>
+</ol>
+
+<h2>二、单项补装</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>症状</th><th>安装文件</th></tr></thead>
+  <tbody>
+    <tr><td>触控板不能点按 / 无手势</td><td><code>AppleMultiTouchTrackPadInstaller64.exe</code></td></tr>
+    <tr><td>键盘 Fn、亮度、音量键无效</td><td><code>AppleKeyboardInstaller64.exe</code></td></tr>
+    <tr><td>蓝牙搜不到设备</td><td><code>AppleBluetoothBroadcomInstaller64.exe</code></td></tr>
+    <tr><td>摄像头黑屏</td><td><code>AppleCameraInstaller64.exe</code></td></tr>
+    <tr><td>无线网卡无驱动</td><td><code>BroadcomWLAN_BootCamp64.exe</code></td></tr>
+    <tr><td>读卡器 / 光驱识别异常</td><td><code>AppleODDInstaller64.exe</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>三、用设备管理器排错</h2>
+<ol>
+  <li><code>Win + X</code> →「设备管理器」。</li>
+  <li>展开带黄色感叹号的项，右键 →「属性 → 详细信息」，看硬件 ID 判断是哪个部件。</li>
+  <li>右键 →「更新驱动程序 → 浏览我的电脑」，指向 <code>BootCamp\Drivers\Apple</code> 目录，勾选「包括子文件夹」。</li>
+  <li>仍失败时，先「卸载设备」并勾选删除驱动，重启后再装一次。</li>
+</ol>
+
+<h2>四、常见故障对照</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>现象</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr><td>装完没有 Wi-Fi，只有有线</td><td>补装 <code>BroadcomWLAN_BootCamp64.exe</code>，重启后在「网络适配器」里启用</td></tr>
+    <tr><td>亮度不能调</td><td>确认装了键盘驱动；Windows 设置里的「夜间模式」也可能遮挡</td></tr>
+    <tr><td>触控板能用但没有三指 / 四指手势</td><td>装完触控板驱动后，在「设置 → 蓝牙和设备 → 触控板」里开启</td></tr>
+    <tr><td>插耳机没反应</td><td>补装 <code>Drivers</code> 根目录下 Realtek 文件夹里的音频驱动</td></tr>
+    <tr><td>时间总是差 8 小时</td><td>Windows 与 macOS 对 RTC 的解释不同，属正常现象，用注册表把 Windows 改为 UTC 可解决</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout callout--warn">
+  <span class="callout__icon">⚠️</span>
+  <div>
+    <strong>装驱动前先关掉快速启动</strong>
+    <p>「控制面板 → 电源选项 → 选择电源按钮功能」里取消「启用快速启动」，否则重启后部分设备会保持未初始化状态，驱动看起来「没装上」。</p>
+  </div>
+</div>
+
+<div class="pager"><a href="index.html"><span class="pager__dir">← 上一篇</span><span class="pager__title">驱动版本表</span></a><a class="is-next" href="notes.html"><span class="pager__dir">下一篇 →</span><span class="pager__title">参考资料与说明</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

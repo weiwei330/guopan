@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档中心 · 果盘</title>
+<meta name="description" content="macOS 镜像、BootCamp 驱动、Mac 软件与系统安装教程">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../docs/index.html" class="is-active">文档中心</a><a href="../docs/macos-images/index.html">Mac 镜像</a><a href="../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../docs/mac-software/index.html">Mac 软件</a><a href="../docs/install-guide/index.html">安装教程</a><a href="../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="container hub">
+  <div class="hub__header">
+    <span class="hub__eyebrow">📚 文档中心</span>
+    <h1 class="hub__title">全部文档项目</h1>
+    <p class="hub__desc">围绕 Mac 的镜像、驱动、软件与系统安装，整理成 27 篇可直接照做的操作文档。镜像与驱动的下载地址正在整理中，其余内容均可直接使用。</p>
+  </div>
+  <div class="grid">
+      <a class="pcard" href="macos-images/index.html" style="--accent:#347cf4">
+        <div class="pcard__banner">💿</div>
+        <div class="pcard__body">
+          <h3 class="pcard__title">macOS 系统下载</h3>
+          <p class="pcard__desc">各版本苹果电脑 macOS 系统镜像下载，另有零售原版、可引导版、M 芯片 IPSW 与机型对照表。</p>
+          <ul class="pcard__meta">
+            <li>共 11 篇文档</li>
+            <li>/docs/macos-images</li>
+          </ul>
+          <span class="pcard__btn">进入知识库 <span>→</span></span>
+        </div>
+      </a>
+      <a class="pcard" href="bootcamp/index.html" style="--accent:#ef7b21">
+        <div class="pcard__banner">🪟</div>
+        <div class="pcard__body">
+          <h3 class="pcard__title">BootCamp 驱动下载</h3>
+          <p class="pcard__desc">苹果电脑 Windows 驱动下载：按机型年份查对应 Boot Camp 版本，再按版本进各网盘下载页。</p>
+          <ul class="pcard__meta">
+            <li>共 4 篇文档</li>
+            <li>/docs/bootcamp</li>
+          </ul>
+          <span class="pcard__btn">进入知识库 <span>→</span></span>
+        </div>
+      </a>
+      <a class="pcard" href="mac-software/index.html" style="--accent:#28a967">
+        <div class="pcard__banner">🧰</div>
+        <div class="pcard__body">
+          <h3 class="pcard__title">Mac 端软件下载</h3>
+          <p class="pcard__desc">macOS 常用软件清单、官方下载地址、Homebrew 包管理与卸载排错。</p>
+          <ul class="pcard__meta">
+            <li>共 6 篇文档</li>
+            <li>/docs/mac-software</li>
+          </ul>
+          <span class="pcard__btn">进入知识库 <span>→</span></span>
+        </div>
+      </a>
+      <a class="pcard" href="install-guide/index.html" style="--accent:#8b5cf6">
+        <div class="pcard__banner">🛠️</div>
+        <div class="pcard__body">
+          <h3 class="pcard__title">macOS 安装教程</h3>
+          <p class="pcard__desc">从备份、做启动盘到抹盘重装、双系统与故障排查的完整流程。</p>
+          <ul class="pcard__meta">
+            <li>共 7 篇文档</li>
+            <li>/docs/install-guide</li>
+          </ul>
+          <span class="pcard__btn">进入知识库 <span>→</span></span>
+        </div>
+      </a>
+  </div>
+  <div class="hub__note hub__note--two">
+    <a class="dcard" href="../community.html">
+      <span class="dcard__icon">💬</span>
+      <div>
+        <h3>留言板</h3>
+        <p>不用注册，填个昵称就能留言：提问题、报错、补充镜像地址。我的回复会显示在留言下方。</p>
+      </div>
+    </a>
+    <a class="dcard" href="../docs/donate.html">
+      <span class="dcard__icon">☕</span>
+      <div>
+        <h3>定制镜像</h3>
+        <p>需要某个特定版本、或网盘里找不到的镜像？可以在这里提定制需求。</p>
+      </div>
+    </a>
+  </div>
+</main>
+<section class="statbar" id="statBar" hidden>
+  <div class="container statbar__inner">
+    <div class="statbar__cell"><div class="statbar__k">累计访问</div>
+      <div class="statbar__v" data-stat="total">—</div></div>
+    <div class="statbar__cell"><div class="statbar__k">今日访问</div>
+      <div class="statbar__v" data-stat="today">—</div></div>
+    <div class="statbar__cell"><div class="statbar__k">当前在线</div>
+      <div class="statbar__v statbar__v--live" data-stat="online">—</div></div>
+    <div class="statbar__cell"><div class="statbar__k">注册会员</div>
+      <div class="statbar__v" data-stat="users">—</div></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../docs/macos-images/index.html">Mac 镜像</a><a href="../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../docs/mac-software/index.html">Mac 软件</a><a href="../docs/install-guide/index.html">安装教程</a><a href="../docs/donate.html">定制镜像</a><a href="../community.html">留言板</a><a href="../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../assets/js/app.js"></script>
+<script defer src="../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

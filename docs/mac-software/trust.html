@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全、授权与彻底卸载 · Mac 端软件下载 · 果盘</title>
+<meta name="description" content="打不开的软件怎么处理，以及如何不留残留地卸载。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html" class="is-active">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🧰</span>
+    <div>
+      <div class="sidebar__title">Mac 端软件下载</div>
+      <div class="sidebar__sub">6 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html">概览与获取方式</a></li><li><a href="brew.html">Homebrew 包管理</a></li><li><a href="common.html">常用软件清单</a></li><li><a href="office.html">办公与设计</a></li><li><a href="dev.html">开发与效率</a></li><li><a href="trust.html" class="is-active">安全与卸载</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html" class="is-current"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><a href="index.html">Mac 端软件下载</a><span class="sep">/</span><span>安全与卸载</span></nav>
+    <article class="prose">
+      <h1>安全、授权与彻底卸载</h1>
+
+<p class="lead">Mac 上「装不上」和「卸不干净」是两个高频问题，原因和解决办法都很固定。</p>
+
+<h2>打不开：三种提示对应三种原因</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>提示</th><th>原因</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr><td>「无法打开，因为无法验证开发者」</td><td>未签名或未公证</td><td>系统设置 → 隐私与安全性 → 底部点「仍要打开」</td></tr>
+    <tr><td>「已损坏，无法打开，应将它移到废纸篓」</td><td>下载过程被加上了隔离属性</td><td>用 <code>xattr</code> 去掉隔离属性（见下）</td></tr>
+    <tr><td>「来自身份不明的开发者」</td><td>旧系统对未签名应用的拦截</td><td>同上，或在隐私与安全性中允许</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>去掉隔离属性</h3>
+<pre><code># 只处理单个 App
+sudo xattr -rd com.apple.quarantine /Applications/某个应用.app
+
+# 先看看有没有这个属性
+xattr -l /Applications/某个应用.app</code></pre>
+
+<div class="callout callout--danger">
+  <span class="callout__icon">⛔</span>
+  <div>
+    <strong>这条命令是在绕过系统安全检查</strong>
+    <p>只有在确认文件来源可信时才用。对来路不明的「破解版」执行，等于亲手关掉最后一道防线。</p>
+  </div>
+</div>
+
+<h3>关于「允许任何来源」</h3>
+<p>早年教程里的 <code>sudo spctl --master-disable</code> 在 macOS 15 上已经不再提供该选项。现在正确的做法是在「系统设置 → 隐私与安全性」里逐个应用点「仍要打开」，一次性放行全部应用的做法已被系统移除。</p>
+
+<h2>卸载：拖进废纸篓不够</h2>
+<p>macOS 的 App 会把配置、缓存、日志散落在用户目录下，只删 .app 会留下残留。手动清理时检查这几个位置：</p>
+<pre><code>~/Library/Application Support/&lt;应用名&gt;
+~/Library/Caches/&lt;应用名&gt;            # 或反向域名，如 com.xxx.app
+~/Library/Preferences/&lt;应用名&gt;.plist
+~/Library/Logs/&lt;应用名&gt;
+~/Library/Saved Application State/&lt;应用名&gt;.savedState
+~/Library/LaunchAgents/&lt;应用名&gt;.plist  # 开机自启项</code></pre>
+<p>不想手动找，用 AppCleaner：把 App 拖进去，它会自动列出关联文件，确认后一起删除。</p>
+
+<h2>不要装的几类软件</h2>
+<ul>
+  <li><strong>「一键清理 / 优化大师」</strong>：这类工具常用夸张的「垃圾文件」数字吓人，实际清理收益很小，却要装常驻后台的守护进程。</li>
+  <li><strong>来源不明的破解补丁</strong>：补丁本身需要替换二进制文件，是最常见的投毒载体。</li>
+  <li><strong>浏览器插件型「下载器」</strong>：常驻后台、劫持搜索、难以卸载。</li>
+</ul>
+
+<div class="callout callout--info">
+  <span class="callout__icon">ℹ️</span>
+  <div>
+    <strong>企业设备的三条底线</strong>
+    <p>只从官方或公司软件库安装；不关闭系统完整性保护（SIP）；不给不明来源的 App 授予「完全磁盘访问权限」和「辅助功能权限」。</p>
+  </div>
+</div>
+
+<div class="pager"><a href="dev.html"><span class="pager__dir">← 上一篇</span><span class="pager__title">开发与效率</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

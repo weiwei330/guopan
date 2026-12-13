@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac 软件下载 · 总览 · Mac 端软件下载 · 果盘</title>
+<meta name="description" content="四种安装方式的取舍，以及三条基本纪律。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html" class="is-active">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🧰</span>
+    <div>
+      <div class="sidebar__title">Mac 端软件下载</div>
+      <div class="sidebar__sub">6 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html" class="is-active">概览与获取方式</a></li><li><a href="brew.html">Homebrew 包管理</a></li><li><a href="common.html">常用软件清单</a></li><li><a href="office.html">办公与设计</a></li><li><a href="dev.html">开发与效率</a></li><li><a href="trust.html">安全与卸载</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html" class="is-current"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><span>Mac 端软件下载</span></nav>
+    <article class="prose">
+      <h1>Mac 软件下载 · 总览</h1>
+
+<p class="lead">Mac 装软件比 Windows 简单，但也更容易装进一堆看不见的后台组件。这一节先讲清「从哪装」，具体清单位于后面几页。</p>
+
+<h2>四种获取方式</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>方式</th><th>典型来源</th><th>优点</th><th>注意</th></tr></thead>
+  <tbody>
+    <tr><td>App Store</td><td>系统「App Store」</td><td>签名校验、自动更新、可退款</td><td>部分国产软件未上架</td></tr>
+    <tr><td>官方 dmg / pkg</td><td>软件官网</td><td>版本最新、功能最全</td><td>需自己确认来源真实性</td></tr>
+    <tr><td>Homebrew</td><td><code>brew install</code></td><td>一条命令装完、升级统一</td><td>首次装可能较慢（走 GitHub）</td></tr>
+    <tr><td>第三方源 / 网盘</td><td>各类「Mac 软件站」</td><td>免费、含破解</td><td><strong>风险最高，企业环境禁用</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>三条基本纪律</h2>
+<ol>
+  <li><strong>优先官方</strong>：能用官网就用官网。软件名加「官网」搜，认准域名再下载。</li>
+  <li><strong>校验签名</strong>：安装时如果系统提示「无法验证开发者」，先想清楚来源是否可信，再决定要不要放行。</li>
+  <li><strong>按需最小化</strong>：装之前问一句「这个功能系统自带有没有」。第三方输入法、清理工具、多窗口管理器是最容易被过度安装的三类。</li>
+</ol>
+
+<div class="callout callout--danger">
+  <span class="callout__icon">⛔</span>
+  <div>
+    <strong>公司电脑不要装破解软件</strong>
+    <p>破解补丁本质是修改过的二进制文件，会被注入到软件进程里，等于把执行权限交给不明来源。一旦接入公司内网或处理客户数据，风险不可控。</p>
+  </div>
+</div>
+
+<h2>继续阅读</h2>
+<div class="cards">
+  <a class="dcard" href="brew.html"><span class="dcard__icon">🍺</span><div><h3>Homebrew 包管理</h3><p>安装、国内镜像、常用命令速查</p></div></a>
+  <a class="dcard" href="common.html"><span class="dcard__icon">📦</span><div><h3>常用软件清单</h3><p>浏览器、通讯、影音、工具类官方地址</p></div></a>
+  <a class="dcard" href="office.html"><span class="dcard__icon">🎨</span><div><h3>办公与设计</h3><p>文档、笔记、作图、剪辑</p></div></a>
+  <a class="dcard" href="dev.html"><span class="dcard__icon">⌨️</span><div><h3>开发与效率</h3><p>编辑器、终端、数据库、启动器</p></div></a>
+  <a class="dcard" href="trust.html"><span class="dcard__icon">🛡️</span><div><h3>安全与卸载</h3><p>Gatekeeper、去隔离属性、清残留</p></div></a>
+</div>
+
+<div class="pager"><span style="flex:1"></span><a class="is-next" href="brew.html"><span class="pager__dir">下一篇 →</span><span class="pager__title">Homebrew 包管理</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

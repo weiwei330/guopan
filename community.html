@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="./" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留言板 · 果盘</title>
+<meta name="description" content="不用注册就能留言：反馈问题、补充镜像地址或指出文档错误。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="./docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="./docs/index.html">文档中心</a><a href="./docs/macos-images/index.html">Mac 镜像</a><a href="./docs/bootcamp/index.html">BootCamp 驱动</a><a href="./docs/mac-software/index.html">Mac 软件</a><a href="./docs/install-guide/index.html">安装教程</a><a href="./community.html" class="is-active">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container cm">
+  <div class="cm-hero">
+    <span class="hub__eyebrow">💬 留言板</span>
+    <h1>不用注册，直接留言</h1>
+    <p>有问题、想补某个版本的镜像地址、或者发现文档写错了，填个昵称就能说。
+    我的回复会显示在你的留言下面，联系方式只有我能看到，不会公开。</p>
+  </div>
+
+  <div class="cm-card" id="postCard">
+    <form id="postForm">
+      <div class="cm-row cm-row--top">
+        <input id="nick" maxlength="16" placeholder="你的昵称（2-16 字）" required>
+        <input id="contact" maxlength="80" placeholder="联系方式（选填，不公开）">
+      </div>
+      <textarea id="content" rows="4" maxlength="1000" required
+                placeholder="想说什么？可以提问、报错、要某个版本的镜像地址…"></textarea>
+      <div class="cm-row cm-row--end">
+        <span class="cm-msg" id="postMsg"></span>
+        <button class="cm-btn" type="submit" id="submitBtn">发表留言</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="cm-list-head">
+    <h2>大家的留言</h2>
+    <div class="cm-tools">
+      <button class="cm-link" id="reloadBtn" type="button">刷新</button>
+    </div>
+  </div>
+  <div class="cm-list" id="msgList">
+    <p class="cm-empty">正在加载…</p>
+  </div>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="./docs/macos-images/index.html">Mac 镜像</a><a href="./docs/bootcamp/index.html">BootCamp 驱动</a><a href="./docs/mac-software/index.html">Mac 软件</a><a href="./docs/install-guide/index.html">安装教程</a><a href="./docs/donate.html">定制镜像</a><a href="./community.html">留言板</a><a href="./docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="./assets/js/app.js"></script>
+<script defer src="./assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+
+<script src="./assets/js/community.js"></script>

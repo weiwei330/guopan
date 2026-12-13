@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>捐赠与定制镜像 · 果盘</title>
+<meta name="description" content="捐赠后可以指定 macOS 版本号与网盘，做成可引导镜像发到你的邮箱；预装软件、精简系统等二次修改不做定制。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../docs/index.html" class="is-active">文档中心</a><a href="../docs/macos-images/index.html">Mac 镜像</a><a href="../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../docs/mac-software/index.html">Mac 软件</a><a href="../docs/install-guide/index.html">安装教程</a><a href="../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+
+<div class="container cm dn">
+  <div class="cm-hero">
+    <span class="hub__eyebrow">💝 定制镜像</span>
+    <h1>捐赠支持，指定你要的版本和网盘</h1>
+    <p>本站的镜像、驱动和教程都是免费整理的。如果你要的版本或版号没有、或者现有链接里的网盘你用不了，
+    可以捐赠一点成本，我按你指定的<strong>版本号</strong>和<strong>网盘</strong>单独做一份，做好把链接发到你的邮箱。</p>
+  </div>
+
+  <div class="dn-grid dn-grid--3">
+    <div class="dn-mini"><span class="dn-mini__icon">🧩</span>
+      <div><h3>指定版本与版号</h3><p>主流版本之外，10.13 之类的老系统、某个具体版号也能做。</p></div></div>
+    <div class="dn-mini"><span class="dn-mini__icon">📦</span>
+      <div><h3>指定网盘</h3><p>你只有某个盘的会员、或某个盘在你那边才打得开，就指定放它。</p></div></div>
+    <div class="dn-mini"><span class="dn-mini__icon">📮</span>
+      <div><h3>邮件交付</h3><p>成品放网盘，链接、校验值和装机说明一起发你邮箱。</p></div></div>
+  </div>
+
+  <h2>先看流程</h2>
+  <ol class="dn-steps"><li class="dn-step"><span class="dn-step__num">1</span><div><strong>想清楚要什么</strong><p>要的<strong>版本与版号</strong>、机型（Intel 还是 M 芯片）、<strong>希望放在哪个网盘</strong>。机型只用来看可引导版能不能用；预装软件、精简系统、分区/账号这些<strong>不做定制</strong>。拿不准就先去<a href="macos-images/boot.html">引导版镜像下载</a>看看现有版本。</p></div></li><li class="dn-step"><span class="dn-step__num">2</span><div><strong>扫码捐赠</strong><p>扫下面的微信收款码，金额按上表的档位或随意。转账备注里写上邮箱前缀，方便我和邮件对上。</p></div></li><li class="dn-step"><span class="dn-step__num">3</span><div><strong>把截图和需求发到邮箱</strong><p>付款截图 + 下面这份清单，一起发到 <strong>lxw339@139.com</strong>。清单可以直接点「复制模板」，填完贴进邮件。</p></div></li><li class="dn-step"><span class="dn-step__num">4</span><div><strong>收货，并顺手在站内登记</strong><p>一般 24 小时内回信确认，成品多了 1–2 天。做完把网盘链接、SHA-256 和装机说明发回你的邮箱，同时在<a href="../community.html">留言板</a>里回复你那条登记，方便你回头查。</p></div></li></ol>
+
+  <h2>捐赠档位</h2>
+  <div class="dn-tiers"><div class="dn-tier"><span class="dn-tier__tag">指定版本</span><div class="dn-tier__price">¥30 <em>起</em></div><p>指定版本与版号，做成可引导镜像（dmg/cdr），附 SHA-256 校验值。</p></div><div class="dn-tier is-hot"><span class="dn-tier__tag">再加一个版本</span><div class="dn-tier__price">¥60 <em>起</em></div><p>同一份需求里再指定一个版本或版号，两份一起做、一起放网盘。</p></div><div class="dn-tier"><span class="dn-tier__tag">老系统 / 稀有版号</span><div class="dn-tier__price">¥100 <em>起</em></div><p>10.4–10.7 之类少见的老系统、特殊版号，要单独找源并实测引导，耗时长。</p></div></div>
+  <p class="dn-note">金额随意，够成本就行；先沟通清楚再付款，做不了的不收钱。</p>
+
+  <h2>收款码</h2>
+  <div class="dn-qr dn-qr--solo"><figure class="dn-qr__card"><img src="../assets/img/donate/wx.png" alt="微信支付收款码"><figcaption><strong>微信支付 · 收款人 炜(**炜)</strong><span>扫码捐赠，转账备注写上邮箱前缀</span></figcaption></figure></div><p class="dn-note">支付宝暂未开通，需要用支付宝付款的，邮件里说一声，我回你个收款方式。</p>
+  
+
+  <h2>付款后：把截图和清单发到邮箱</h2>
+  <div class="dn-mail">
+    <div class="dn-mail__head">
+      <span>收件邮箱</span>
+      <strong id="ownerMail">lxw339@139.com</strong>
+      <button class="dn-copy" type="button" data-copy="lxw339@139.com">复制邮箱</button>
+    </div>
+    <pre class="dn-mail__tpl" id="mailTpl">主题：定制镜像｜&lt;版本&gt;｜&lt;站内用户名&gt;
+
+1. 站内用户名：
+2. 要的系统版本与版号（尽量写全，如 12.6.2 / 21G320）：
+3. 机型与年份（Intel / Apple 芯片）：
+4. 希望放在哪个网盘（移动 / 夸克 / 天翼 / 迅雷，随意就写「都行」）：
+5. 捐赠金额与付款时间：
+
+（付款截图见附件）
+（说明：定制只指定版本号和网盘，预装软件、精简系统、改分区/账号等不做定制）</pre>
+    <button class="dn-copy dn-copy--wide" type="button" data-copy-tpl="mailTpl">复制邮件模板</button>
+  </div>
+
+  <h2 id="signup">在站内登记（登记后我能对上人）</h2>
+  <p>登记需要先注册一个站内账号，30 秒的事。登记内容会以留言形式出现在
+  <a href="../community.html">留言板</a>上，我回复也在那里，你随时能查进度。</p>
+
+  <div class="cm-card" id="dnAuth">
+    <div class="cm-tabs">
+      <button class="cm-tab is-on" data-tab="login" type="button">登录</button>
+      <button class="cm-tab" data-tab="register" type="button">注册</button>
+    </div>
+    <form class="cm-form" id="dnLoginForm" autocomplete="on">
+      <label>用户名或邮箱
+        <input name="account" autocomplete="username" required>
+      </label>
+      <label>密码
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="cm-btn" type="submit">登录</button>
+    </form>
+    <form class="cm-form is-hide" id="dnRegForm" autocomplete="on">
+      <label>用户名
+        <input name="username" required maxlength="20" placeholder="2-20 位，中英文 / 数字 / 下划线">
+      </label>
+      <label>邮箱
+        <input name="email" type="email" placeholder="和发件邮箱一致，方便核对">
+      </label>
+      <label>密码
+        <input name="password" type="password" minlength="6" maxlength="64" autocomplete="new-password" required>
+      </label>
+      <button class="cm-btn" type="submit">注册并登录</button>
+    </form>
+    <p class="cm-msg" id="dnAuthMsg"></p>
+  </div>
+
+  <div class="cm-card is-hide" id="dnFormCard">
+    <div class="cm-bar">
+      <span class="cm-who">已登录：<strong id="dnWho">—</strong></span>
+      <button class="cm-link" id="dnLogout" type="button">退出</button>
+    </div>
+    <form id="dnForm">
+      <label>要定制的版本
+        <input name="version" list="verList" required placeholder="例如 macOS Ventura 13.6">
+      </label>
+      <datalist id="verList"><option value="macOS Golden Gate"><option value="macOS Tahoe"><option value="macOS Sequoia"><option value="macOS Sonoma"><option value="macOS Ventura"><option value="macOS Monterey"><option value="macOS Big Sur"><option value="macOS Catalina"><option value="macOS Mojave"><option value="macOS High Sierra"><option value="macOS Sierra"><option value="OS X El Capitan"><option value="OS X Yosemite"><option value="OS X Mavericks"><option value="OS X Mountain Lion"><option value="OS X Lion"><option value="Mac OS X Snow Leopard"><option value="Mac OS X Leopard"><option value="Mac OS X Tiger"></datalist>
+      <div class="dn-two">
+        <label>机型与年份
+          <input name="model" maxlength="60" placeholder="例如 MacBook Pro 2015 13 寸 / Intel">
+        </label>
+        <label>捐赠金额（选填）
+          <input name="amount" maxlength="20" placeholder="例如 60">
+        </label>
+      </div>
+      <label>联系邮箱
+        <input name="email" type="email" required placeholder="付款截图从这个邮箱发过来">
+      </label>
+      <label>定制需求
+        <textarea name="note" rows="4" maxlength="500" required
+          placeholder="要的版本与版号、想放在哪个网盘（预装软件/精简系统/分区/账号这类修改不做定制）"></textarea>
+      </label>
+      <button class="cm-btn" type="submit" id="dnSubmit">提交登记</button>
+      <p class="cm-msg" id="dnMsg"></p>
+    </form>
+  </div>
+
+  <div class="callout callout--warn">
+    <span class="callout__icon">⚠️</span>
+    <div>
+      <strong>几句实话</strong>
+      <p>定制镜像基于苹果官方安装器制作，<strong>只按你指定的版本号和网盘交付原样镜像</strong>——
+      预装软件、精简系统组件、改分区、改账号设置这些二次修改<strong>都不做</strong>，
+      所以不存在「装完就带好软件」这回事，商业软件请自备授权，装完自己按需安装。<br>
+      捐赠是自愿的支持，不是购买商品：做不了的版本我会先说明并退回；已交付的镜像因为已经花掉时间和带宽，原则上不退。
+      邮件里请勿附带与定制无关的个人隐私文件。</p>
+    </div>
+  </div>
+
+  <p class="dn-back"><a href="macos-images/boot.html">← 返回引导版镜像下载</a></p>
+</div>
+
+<script src="../assets/js/donate.js"></script>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../docs/macos-images/index.html">Mac 镜像</a><a href="../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../docs/mac-software/index.html">Mac 软件</a><a href="../docs/install-guide/index.html">安装教程</a><a href="../docs/donate.html">定制镜像</a><a href="../community.html">留言板</a><a href="../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../assets/js/app.js"></script>
+<script defer src="../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装常见报错 · macOS 安装教程 · 果盘</title>
+<meta name="description" content="卡白苹果、恢复失败、空间不足、激活锁等问题的处理。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html" class="is-active">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🛠️</span>
+    <div>
+      <div class="sidebar__title">macOS 安装教程</div>
+      <div class="sidebar__sub">7 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html">安装方式怎么选</a></li><li><a href="backup.html">安装前备份</a></li><li><a href="usb.html">制作 U 盘启动盘</a></li><li><a href="clean.html">全新安装</a></li><li><a href="upgrade.html">原地升级</a></li><li><a href="windows.html">双系统安装</a></li><li><a href="errors.html" class="is-active">常见报错</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html" class="is-current"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><a href="index.html">macOS 安装教程</a><span class="sep">/</span><span>常见报错</span></nav>
+    <article class="prose">
+      <h1>安装常见报错</h1>
+
+<p class="lead">装系统卡住时，先判断卡在哪个阶段：进不去恢复模式、抹盘失败、安装中断、装完起不来。不同阶段对应不同的处理。</p>
+
+<h2>进不去恢复模式</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>现象</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr><td>按 <code>Command + R</code> 无反应（Intel）</td><td>改用 <code>Option + Command + R</code> 走网络恢复；键盘是蓝牙的，先用有线键盘</td></tr>
+    <tr><td>长按电源键没有启动选项（Apple 芯片）</td><td>先彻底关机（不是睡眠），再按住电源键约 10 秒</td></tr>
+    <tr><td>出现带问号的文件夹</td><td>系统卷丢失，直接进恢复模式重装</td></tr>
+    <tr><td>完全黑屏、无任何反应（Apple 芯片）</td><td>需要另一台 Mac 用 Apple Configurator 做 DFU 恢复，属于最后手段</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>恢复过程中报错</h2>
+<h3>错误 -1008F</h3>
+<p>联网恢复时无法从 Apple 服务器获取安装信息。换网络（有线优先）、换 DNS（如 <code>223.5.5.5</code>）后重试；仍失败就用 U 盘启动盘，绕开网络恢复。</p>
+
+<h3>「未能创建用于安装的宗卷」</h3>
+<p>磁盘分区表异常。进磁盘工具，选最顶层设备做一次「急救」；无效则抹掉整块磁盘（会丢数据，需备份）。</p>
+
+<h3>「安装器副本已损坏」</h3>
+<p>安装器下载不完整或签名校验失败。删除后重新下载，并核对 SHA-256。终端方式下载的更可靠：</p>
+<pre><code>softwareupdate --fetch-full-installer --full-installer-version 15.6</code></pre>
+
+<h3>空间不足</h3>
+<p>安装过程需要约 25–30 GB 临时空间。清理「下载」「影片」目录，或先迁移照片图库到外置盘。</p>
+
+<h2>装完起不来</h2>
+<ul>
+  <li><strong>卡在白苹果或进度条</strong>：Intel 机器尝试「安全模式」（开机按住 <code>Shift</code>），能进则说明是第三方内核扩展或登录项问题。</li>
+  <li><strong>无限重启</strong>：进恢复模式用「磁盘工具」急救，或从 Time Machine 恢复。</li>
+  <li><strong>风扇狂转、极慢</strong>：系统在重建索引，等 1–2 天；也可手动关闭 Spotlight 索引后重建。</li>
+</ul>
+
+<h2>激活锁</h2>
+<div class="callout callout--danger">
+  <span class="callout__icon">⛔</span>
+  <div>
+    <strong>重装后要求输入别人的 Apple ID</strong>
+    <p>说明机器仍绑定在原主人的「查找我的 Mac」上。唯一正规解法：让原主人登录 iCloud 移除该设备，或凭购买凭证联系 Apple 支持解除。刷机、换硬盘都绕不过去。</p>
+  </div>
+</div>
+
+<h2>Intel 机器的两个复位操作</h2>
+<ul>
+  <li><strong>NVRAM 复位</strong>：关机 → 开机立即按住 <code>Option + Command + P + R</code> 约 20 秒。</li>
+  <li><strong>SMC 复位</strong>：笔记本关机接电源，按住 <code>Shift + Control + Option</code> + 电源键 10 秒后松开；台式机拔电源 15 秒后插回，5 秒后再开机。</li>
+</ul>
+<p>Apple 芯片没有这两个概念，遇到异常直接关机重启，或做 DFU 恢复。</p>
+
+<div class="callout callout--tip">
+  <span class="callout__icon">💡</span>
+  <div>
+    <strong>先排查再动手</strong>
+    <p>装系统出问题，80% 的原因集中在三处：备份没做、U 盘/安装器不完整、磁盘分区表异常。按这个顺序检查，比盲目重装更快。</p>
+  </div>
+</div>
+
+<div class="pager"><a href="windows.html"><span class="pager__dir">← 上一篇</span><span class="pager__title">双系统安装</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

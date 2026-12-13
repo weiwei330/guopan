@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装前备份 · macOS 安装教程 · 果盘</title>
+<meta name="description" content="Time Machine 的正确用法，以及它备份不到的东西。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html" class="is-active">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🛠️</span>
+    <div>
+      <div class="sidebar__title">macOS 安装教程</div>
+      <div class="sidebar__sub">7 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html">安装方式怎么选</a></li><li><a href="backup.html" class="is-active">安装前备份</a></li><li><a href="usb.html">制作 U 盘启动盘</a></li><li><a href="clean.html">全新安装</a></li><li><a href="upgrade.html">原地升级</a></li><li><a href="windows.html">双系统安装</a></li><li><a href="errors.html">常见报错</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html" class="is-current"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><a href="index.html">macOS 安装教程</a><span class="sep">/</span><span>安装前备份</span></nav>
+    <article class="prose">
+      <h1>安装前备份</h1>
+
+<p class="lead">Time Machine 能救回系统，但救不回它看不见的东西。下面两部分都要做。</p>
+
+<h2>一、Time Machine</h2>
+<ol>
+  <li>准备一块外置硬盘（容量 ≥ 内置盘 1.5 倍），格式化为 APFS（macOS 11+）或 Mac OS 扩展。</li>
+  <li>「系统设置 → 通用 → 时间机器」→ 添加备份磁盘。</li>
+  <li>首次完整备份耗时较长（每 100 GB 约 1–2 小时），插电进行。</li>
+  <li>备份完成后确认「最新备份」时间，再开始装系统。</li>
+</ol>
+<p>装完系统后，可以在「迁移助理」里从这份备份恢复用户数据、应用与设置。</p>
+
+<h2>二、Time Machine 备份不到的东西</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>内容</th><th>为什么要单独处理</th></tr></thead>
+  <tbody>
+    <tr><td>微信 / QQ 聊天记录</td><td>数据在 <code>~/Library/Containers</code> 下，虽有备份但恢复后常需重新登录验证</td></tr>
+    <tr><td>iOS 设备本地备份</td><td>体积大，部分备份不含在 TM 里，建议先做一次 iCloud 或加密本地备份</td></tr>
+    <tr><td>SSH / GPG 密钥、代码仓库</td><td>密钥不在 TM 默认范围外的位置时容易漏；未提交的代码务必先 push</td></tr>
+    <tr><td>虚拟机镜像</td><td>Parallels / VMware 的 .pvm、.vmwarevm 体积大，单独拷到移动硬盘</td></tr>
+    <tr><td>浏览器登录态</td><td>恢复后多数需要重新登录并二次验证，提前确认手机号可用</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>三、动系统之前必须确认的两件事</h2>
+<div class="callout callout--danger">
+  <span class="callout__icon">⛔</span>
+  <div>
+    <strong>关闭「查找」并退出 Apple ID（转让设备时）</strong>
+    <p>如果是把机器转给别人，必须先在「系统设置 → Apple ID → 查找」里关闭「查找我的 Mac」，并退出 Apple ID。否则机器会进入<strong>激活锁</strong>状态，重装后无法激活，只能凭购买凭证找 Apple 解除。</p>
+  </div>
+</div>
+
+<ul>
+  <li><strong>固件密码</strong>：Intel 机器如果设过固件密码，重装前要关掉（恢复模式 → 实用工具 → 启动安全性实用工具）。</li>
+  <li><strong>公司设备</strong>：如果装了 MDM 描述文件，抹盘后可能被要求重新注册，请先和 IT 确认。</li>
+</ul>
+
+<div class="callout callout--tip">
+  <span class="callout__icon">💡</span>
+  <div>
+    <strong>iCloud 同步不等于备份</strong>
+    <p>iCloud 云盘、照片是「同步」逻辑：一处删除，处处删除。误删后从 iCloud 恢复的时间窗口只有 30 天，重要资料必须有第二份独立备份。</p>
+  </div>
+</div>
+
+<div class="pager"><a href="index.html"><span class="pager__dir">← 上一篇</span><span class="pager__title">安装方式怎么选</span></a><a class="is-next" href="usb.html"><span class="pager__dir">下一篇 →</span><span class="pager__title">制作 U 盘启动盘</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

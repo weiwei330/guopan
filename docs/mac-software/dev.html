@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发与效率工具 · Mac 端软件下载 · 果盘</title>
+<meta name="description" content="编辑器、终端、数据库客户端、启动器与系统增强。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html" class="is-active">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🧰</span>
+    <div>
+      <div class="sidebar__title">Mac 端软件下载</div>
+      <div class="sidebar__sub">6 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html">概览与获取方式</a></li><li><a href="brew.html">Homebrew 包管理</a></li><li><a href="common.html">常用软件清单</a></li><li><a href="office.html">办公与设计</a></li><li><a href="dev.html" class="is-active">开发与效率</a></li><li><a href="trust.html">安全与卸载</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html" class="is-current"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><a href="index.html">Mac 端软件下载</a><span class="sep">/</span><span>开发与效率</span></nav>
+    <article class="prose">
+      <h1>开发与效率工具</h1>
+
+<p class="lead">这一组偏「装上就长期用」的工具。数量不在于多，挑两三个顺手的一直用下去即可。</p>
+
+<h2>开发</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>软件</th><th>用途</th><th>获取</th></tr></thead>
+  <tbody>
+    <tr><td>Xcode</td><td>Apple 平台开发必备，含命令行工具</td><td>App Store · <a href="https://developer.apple.com/xcode/" target="_blank" rel="noopener">developer.apple.com</a></td></tr>
+    <tr><td>Visual Studio Code</td><td>通用编辑器，插件生态最大</td><td><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> · brew cask</td></tr>
+    <tr><td>iTerm2</td><td>终端增强：分屏、搜索、触发词</td><td><a href="https://iterm2.com/" target="_blank" rel="noopener">iterm2.com</a> · brew cask</td></tr>
+    <tr><td>Warp</td><td>现代化终端，命令补全强</td><td><a href="https://www.warp.dev/" target="_blank" rel="noopener">warp.dev</a></td></tr>
+    <tr><td>Docker Desktop</td><td>本地容器环境</td><td><a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">docker.com</a> · brew cask</td></tr>
+    <tr><td>Postman</td><td>API 调试</td><td><a href="https://www.postman.com/downloads/" target="_blank" rel="noopener">postman.com/downloads</a> · brew cask</td></tr>
+    <tr><td>TablePlus</td><td>数据库客户端，界面清爽</td><td><a href="https://tableplus.com/" target="_blank" rel="noopener">tableplus.com</a> · brew cask</td></tr>
+    <tr><td>Sequel Ace</td><td>MySQL / MariaDB 客户端，免费开源</td><td><a href="https://sequel-ace.com/" target="_blank" rel="noopener">sequel-ace.com</a> · brew cask</td></tr>
+    <tr><td>Cyberduck</td><td>S3 / FTP / SFTP 文件传输</td><td><a href="https://cyberduck.io/" target="_blank" rel="noopener">cyberduck.io</a> · brew cask</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>效率</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>软件</th><th>用途</th><th>获取</th></tr></thead>
+  <tbody>
+    <tr><td>Raycast</td><td>启动器 + 剪贴板历史 + 窗口管理，免费版够用</td><td><a href="https://www.raycast.com/" target="_blank" rel="noopener">raycast.com</a> · brew cask</td></tr>
+    <tr><td>Alfred</td><td>老牌启动器，工作流强大</td><td><a href="https://www.alfredapp.com/" target="_blank" rel="noopener">alfredapp.com</a> · brew cask</td></tr>
+    <tr><td>Karabiner-Elements</td><td>键位重映射（把 Caps Lock 改成 Ctrl 等）</td><td><a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener">karabiner-elements.pqrs.org</a> · brew cask</td></tr>
+    <tr><td>Hidden Bar</td><td>折叠菜单栏图标</td><td>App Store</td></tr>
+    <tr><td>Documents</td><td>iOS 风格文件管理</td><td>App Store</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>几条实际经验</h2>
+<ul>
+  <li><strong>Xcode 只装命令行工具时</strong>：<code>xcode-select --install</code>，不必下 10 GB 的完整 Xcode。</li>
+  <li><strong>Raycast 与 Alfred 二选一</strong>：同时装会抢同一个快捷键，反而更慢。</li>
+  <li><strong>Docker Desktop 占资源</strong>：8 GB 内存的机器建议改用 OrbStack 或直接连远程 Docker。</li>
+  <li><strong>终端美化谨慎</strong>：oh-my-zsh 之类插件过多会明显拖慢新终端启动速度。</li>
+</ul>
+
+<div class="callout callout--tip">
+  <span class="callout__icon">💡</span>
+  <div>
+    <strong>开发环境一键还原</strong>
+    <p>把 Homebrew 的 Brewfile、<code>~/.zshrc</code>、<code>~/.gitconfig</code>、SSH 密钥放到私有仓库（密钥要加密），换机器时半天就能恢复到位。</p>
+  </div>
+</div>
+
+<div class="pager"><a href="office.html"><span class="pager__dir">← 上一篇</span><span class="pager__title">办公与设计</span></a><a class="is-next" href="trust.html"><span class="pager__dir">下一篇 →</span><span class="pager__title">安全与卸载</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

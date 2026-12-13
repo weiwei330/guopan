@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全新安装（抹盘重装） · macOS 安装教程 · 果盘</title>
+<meta name="description" content="从进入恢复模式到系统装好，一步步来。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html" class="is-active">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🛠️</span>
+    <div>
+      <div class="sidebar__title">macOS 安装教程</div>
+      <div class="sidebar__sub">7 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html">安装方式怎么选</a></li><li><a href="backup.html">安装前备份</a></li><li><a href="usb.html">制作 U 盘启动盘</a></li><li><a href="clean.html" class="is-active">全新安装</a></li><li><a href="upgrade.html">原地升级</a></li><li><a href="windows.html">双系统安装</a></li><li><a href="errors.html">常见报错</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html" class="is-current"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><a href="index.html">macOS 安装教程</a><span class="sep">/</span><span>全新安装</span></nav>
+    <article class="prose">
+      <h1>全新安装（抹盘重装）</h1>
+
+<p class="lead">全新安装最彻底：清空系统卷、重装干净系统，再把数据迁回来。适合系统长期卡顿、卖机前清理、或系统已损坏无法启动。</p>
+
+<div class="callout callout--danger">
+  <span class="callout__icon">⛔</span>
+  <div>
+    <strong>这一步会清空整块磁盘</strong>
+    <p>确认备份已完成、确认「查找我的 Mac」状态可解除、确认公司 MDM 已沟通。三重确认后再按下面的步骤做。</p>
+  </div>
+</div>
+
+<h2>一、进入恢复模式</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>机型</th><th>操作</th></tr></thead>
+  <tbody>
+    <tr><td>Intel（Apple T2 之前）</td><td>关机 → 开机立即按住 <code>Command + R</code>，看到 标志后松开</td></tr>
+    <tr><td>Intel（T2 芯片）</td><td>同上；若无效，先关机再按 <code>Option + Command + R</code> 走网络恢复</td></tr>
+    <tr><td>Apple 芯片</td><td>关机 → <strong>按住电源键不放</strong>，直到出现「正在载入启动选项」→ 点「选项」→「继续」</td></tr>
+    <tr><td>用 U 盘启动盘</td><td>Intel 按住 <code>Option</code> 选盘；Apple 芯片在启动选项里选安装器</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>二、抹掉磁盘</h2>
+<ol>
+  <li>在恢复模式窗口选「磁盘工具」→「继续」。</li>
+  <li>点左上角「显示」→「显示所有设备」。</li>
+  <li>选中<strong>最顶层的物理磁盘</strong>（例如 <code>APPLE SSD AP0512Q</code>）。</li>
+  <li>点「抹掉」，填写：
+    <ul>
+      <li>名称：<code>Macintosh HD</code></li>
+      <li>格式：<strong>APFS</strong>（macOS 10.13 之后选这个；更老的系统选「Mac OS 扩展（日志式）」）</li>
+      <li>方案：GUID 分区图</li>
+    </ul>
+  </li>
+  <li>确认抹掉，等待完成（SSD 通常 10–60 秒）。</li>
+</ol>
+
+<div class="callout callout--info">
+  <span class="callout__icon">ℹ️</span>
+  <div>
+    <strong>为什么选最顶层设备</strong>
+    <p>APFS 会生成「Macintosh HD」和「Macintosh HD - Data」等多个卷，只抹数据卷会留下旧系统容器，重装后可能出现空间异常。抹整块设备最干净。</p>
+  </div>
+</div>
+
+<h2>三、安装系统</h2>
+<ol>
+  <li>关闭磁盘工具，回到恢复模式主界面。</li>
+  <li>选择「重新安装 macOS」（若有 U 盘启动盘，则选「安装 macOS xxx」）。</li>
+  <li>按提示同意许可、选择目标磁盘（刚抹好的 Macintosh HD）。</li>
+  <li>等待安装完成，机器会自动重启数次，全程 30–60 分钟，中途<strong>不要断电、不要合盖</strong>。</li>
+</ol>
+
+<h2>四、装完后的第一件事</h2>
+<ul>
+  <li>完成开机设置时，在「迁移助理」一步选择「从 Mac、时间机器备份或启动磁盘」恢复数据。</li>
+  <li>如不迁移，选择「设置为新 Mac」，之后手动安装软件（可用 Brewfile 批量恢复）。</li>
+  <li>先联网打开 App Store 登录 Apple ID，再安装其他软件，避免权限提示反复弹出。</li>
+</ul>
+
+<h2>五、换机/转让前</h2>
+<p>抹盘重装完成后，机器停在「你好」设置界面即可交付。此时系统干净且未绑定 Apple ID，新用户可以正常激活。</p>
+
+<div class="pager"><a href="usb.html"><span class="pager__dir">← 上一篇</span><span class="pager__title">制作 U 盘启动盘</span></a><a class="is-next" href="upgrade.html"><span class="pager__dir">下一篇 →</span><span class="pager__title">原地升级</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+

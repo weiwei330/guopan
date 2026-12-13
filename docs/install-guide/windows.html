@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boot Camp 安装 Windows 双系统 · macOS 安装教程 · 果盘</title>
+<meta name="description" content="Intel Mac 上装 Windows 的完整流程与切换方法。">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231b222c'/%3E%3Ccircle cx='24' cy='24' r='12.5' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%235b9dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem('mkb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="../../docs/index.html">
+      <svg class="brand__logo" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1b222c"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="7.6" fill="none" stroke="#5b9dff" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 14" transform="rotate(-40 24 24)"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">果盘</span>
+        <span class="brand__sub">GUOPAN · MAC 镜像库</span>
+      </span>
+    </a>
+    <nav class="topnav"><a href="../../docs/index.html">文档中心</a><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html" class="is-active">安装教程</a><a href="../../community.html">留言板</a></nav>
+    <div class="topbar__right">
+      <div class="topstats" id="topStats" hidden>
+        <span class="tstat" title="今日访问量（独立访客，按天统计）">👁 <b data-stat="today">—</b></span>
+        <span class="tstat tstat--live" title="最近 5 分钟内在站的访客">
+          <i class="tstat__dot"></i>在线 <b data-stat="online">—</b></span>
+        <span class="tstat" title="注册会员总数">👤 <b data-stat="users">—</b></span>
+      </div>
+      <button class="search-trigger" id="searchTrigger" type="button">
+        <span>🔍</span><span class="label">搜索文档</span><kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+<aside class="sidebar">
+  <div class="sidebar__head">
+    <span class="sidebar__icon">🛠️</span>
+    <div>
+      <div class="sidebar__title">macOS 安装教程</div>
+      <div class="sidebar__sub">7 篇文档</div>
+    </div>
+  </div>
+  <ul class="nav-tree"><li><a href="index.html">安装方式怎么选</a></li><li><a href="backup.html">安装前备份</a></li><li><a href="usb.html">制作 U 盘启动盘</a></li><li><a href="clean.html">全新安装</a></li><li><a href="upgrade.html">原地升级</a></li><li><a href="windows.html" class="is-active">双系统安装</a></li><li><a href="errors.html">常见报错</a></li></ul>
+  <div class="sidebar__divider"></div>
+  <div class="sidebar__label">切换知识库</div>
+  <div class="sidebar__switch"><a href="../macos-images/index.html"><span>💿</span><span>macOS 系统下载</span></a><a href="../bootcamp/index.html"><span>🪟</span><span>BootCamp 驱动下载</span></a><a href="../mac-software/index.html"><span>🧰</span><span>Mac 端软件下载</span></a><a href="../install-guide/index.html" class="is-current"><span>🛠️</span><span>macOS 安装教程</span></a></div>
+  <div class="sidebar__divider"></div>
+  <ul class="nav-tree"><li><a href="../index.html">← 返回文档中心</a></li></ul>
+</aside>
+<div class="sidebar-mask"></div>
+
+  <main class="doc">
+    <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+    <nav class="crumbs"><a href="../index.html">文档中心</a><span class="sep">/</span><a href="index.html">macOS 安装教程</a><span class="sep">/</span><span>双系统安装</span></nav>
+    <article class="prose">
+      <h1>Boot Camp 安装 Windows 双系统</h1>
+
+<p class="lead">仅适用于 Intel 芯片 Mac。Apple 芯片用户请改用虚拟机（Parallels Desktop / VMware Fusion / UTM）。</p>
+
+<h2>准备清单</h2>
+<ul>
+  <li>Intel 芯片 Mac，可用空间 ≥ 100 GB（Windows 分区建议 128 GB 起）</li>
+  <li>Windows 10 64 位 ISO（从 Microsoft 官网下载，别用第三方整合版）</li>
+  <li>U 盘 ≥ 16 GB（Boot Camp 助手会把它做成安装盘）</li>
+  <li>Time Machine 备份已完成</li>
+  <li>接电源、连有线网络（部分机型装 Windows 时没有 Wi-Fi 驱动）</li>
+</ul>
+
+<h2>安装流程</h2>
+<ol>
+  <li>打开「启动转换助理」（应用程序 → 实用工具）。</li>
+  <li>点「继续」，勾选「创建 Windows 10 或更高版本的安装盘」与「下载 Windows 支持软件」。</li>
+  <li>选择已下载的 Windows ISO，选择 U 盘。</li>
+  <li>拖动滑块分配 Windows 分区大小，建议不小于 128 GB。</li>
+  <li>点「安装」，助手会自动分区、制作 U 盘、下载驱动，然后重启进入 Windows 安装程序。</li>
+  <li>在 Windows 安装界面选择名为 <code>BOOTCAMP</code> 的分区，点「格式化」（默认 NTFS），然后下一步安装。</li>
+  <li>安装完成后首次进入桌面，插入 U 盘，运行 <code>BootCamp\setup.exe</code> 安装驱动。</li>
+</ol>
+
+<div class="callout callout--warn">
+  <span class="callout__icon">⚠️</span>
+  <div>
+    <strong>不要选错分区</strong>
+    <p>Windows 安装程序里会列出多个分区，只能格式化 <code>BOOTCAMP</code> 那个。选到 macOS 的 APFS 分区会直接破坏系统。</p>
+  </div>
+</div>
+
+<h2>切换系统</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>目的</th><th>操作</th></tr></thead>
+  <tbody>
+    <tr><td>临时切到另一个系统</td><td>重启时按住 <code>Option</code>，出现选盘界面后选择</td></tr>
+    <tr><td>修改默认启动系统（在 macOS 里）</td><td>系统设置 → 启动磁盘 → 选择目标磁盘</td></tr>
+    <tr><td>修改默认启动系统（在 Windows 里）</td><td>任务栏 Boot Camp 图标 → 启动磁盘 → 选择 macOS</td></tr>
+    <tr><td>删除 Windows 分区</td><td>macOS 里打开启动转换助理 → 「移除 Windows」</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>体验优化</h2>
+<ul>
+  <li><strong>时间差 8 小时</strong>：Windows 默认把 RTC 当本地时间，加一条注册表让它按 UTC 解释即可解决。</li>
+  <li><strong>触控板手势</strong>：装好 Boot Camp 驱动后，在 Windows 设置里开启「三指/四指」手势。</li>
+  <li><strong>发热与续航</strong>：Windows 下电源管理不如 macOS 精细，长时间使用建议接电源并抬高机身散热。</li>
+  <li><strong>文件互访</strong>：macOS 侧装 NTFS 读取工具可只读访问 Windows 分区；写入需要第三方驱动，稳定性一般，建议用移动硬盘或网盘交换文件。</li>
+</ul>
+
+<div class="callout callout--info">
+  <span class="callout__icon">ℹ️</span>
+  <div>
+    <strong>为什么不推荐在 Boot Camp 上装 Windows 11</strong>
+    <p>需要绕过 TPM 2.0 与 Secure Boot 检查，属于非官方支持路径。功能更新容易失败，Apple 也不再提供新驱动。生产环境用 Windows 10 或虚拟机更稳。</p>
+  </div>
+</div>
+
+<div class="pager"><a href="upgrade.html"><span class="pager__dir">← 上一篇</span><span class="pager__title">原地升级</span></a><a class="is-next" href="errors.html"><span class="pager__dir">下一篇 →</span><span class="pager__title">常见报错</span></a></div>
+    </article>
+  </main>
+</div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 果盘 · 内容以 Apple / 软件官方文档为准</span>
+    <div class="footer__links"><a href="../../docs/macos-images/index.html">Mac 镜像</a><a href="../../docs/bootcamp/index.html">BootCamp 驱动</a><a href="../../docs/mac-software/index.html">Mac 软件</a><a href="../../docs/install-guide/index.html">安装教程</a><a href="../../docs/donate.html">定制镜像</a><a href="../../community.html">留言板</a><a href="../../docs/index.html">文档中心</a></div>
+  </div>
+</footer>
+<script defer src="../../assets/js/app.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+</body>
+</html>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <input class="search-panel__input" id="searchInput" type="text"
+           placeholder="搜索文档标题或内容…" autocomplete="off" spellcheck="false">
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词搜索全部文档，例如「启动盘」「Boot Camp」「Homebrew」</div>
+    </div>
+    <div class="search-panel__hint">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+
